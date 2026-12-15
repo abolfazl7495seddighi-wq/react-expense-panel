@@ -1,0 +1,10 @@
+.main {
+  width: min(816px, calc(100% - 32px));
+  margin: 24px auto;
+}
+
+@media (max-width: 600px) {
+  .main {
+    margin: 16px auto;
+  }
+}

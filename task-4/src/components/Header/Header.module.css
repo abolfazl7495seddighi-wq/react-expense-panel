@@ -1,0 +1,49 @@
+.header {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding-inline-start: 36px;
+  background: #fff;
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  height: 100%;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.link:nth-child(1) {
+  width: 75px;
+}
+
+.link:nth-child(2) {
+  width: 115px;
+}
+
+.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding-inline-start: 12px;
+  }
+
+  .nav {
+    margin-inline-start: auto;
+  }
+}

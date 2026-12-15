@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-primary: #0e33f3;
+  --color-income: #1fa971;
+  --color-expense: #f04747;
+  --color-text: #1f2430;
+  --color-muted: #8a8f9c;
+  --color-border: #e1e3e7;
+  --color-page: #dcdfe3;
+  --color-card: #fbfbfc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
