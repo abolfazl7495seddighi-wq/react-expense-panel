@@ -1,3 +1,4 @@
+import { useTransactions } from "../../context/TransactionContext";
 import deleteIcon from "../../assets/icons/delete.svg";
 import infoIcon from "../../assets/icons/info.svg";
 import styles from "./TransactionTable.module.css";
@@ -12,7 +13,17 @@ function DeleteButton({ onClick }) {
   );
 }
 
-function TransactionTable({ transactions, onDelete }) {
+function TransactionTable() {
+  const { state, dispatch } = useTransactions();
+  const transactions = state.transactions;
+
+  const handleDelete = (id) => {
+    dispatch({
+      type: "DELETE_TRANSACTION",
+      payload: id,
+    });
+  };
+
   if (transactions.length === 0) {
     return (
       <div className={styles.empty}>
@@ -53,7 +64,7 @@ function TransactionTable({ transactions, onDelete }) {
               </td>
               <td>{t.description}</td>
               <td>
-                <DeleteButton onClick={() => onDelete(t.id)} />
+                <DeleteButton onClick={() => handleDelete(t.id)} />
               </td>
             </tr>
           ))}
@@ -75,7 +86,7 @@ function TransactionTable({ transactions, onDelete }) {
             </div>
             <div className={styles.cardRow}>
               <span>{t.description}</span>
-              <DeleteButton onClick={() => onDelete(t.id)} />
+              <DeleteButton onClick={() => handleDelete(t.id)} />
             </div>
           </li>
         ))}

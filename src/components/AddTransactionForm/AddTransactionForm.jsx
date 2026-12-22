@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useTransactions } from "../../context/TransactionContext";
 import calendarIcon from "../../assets/icons/calendar.svg";
 import { toJalali } from "../../utils/date";
 import styles from "./AddTransactionForm.module.css";
 
-function AddTransactionForm({ onSubmit, onCancel }) {
+function AddTransactionForm({ onCancel }) {
+  const { dispatch } = useTransactions();
   const [form, setForm] = useState({
     date: "",
     amount: "",
@@ -23,13 +25,25 @@ function AddTransactionForm({ onSubmit, onCancel }) {
       return;
     }
 
-    onSubmit({
-      id: Date.now(),
-      date: toJalali(form.date),
-      type: form.type,
-      amount: Number(form.amount),
-      description: form.description.trim(),
+    dispatch({
+      type: "ADD_TRANSACTION",
+      payload: {
+        id: Date.now(),
+        date: toJalali(form.date),
+        type: form.type,
+        amount: Number(form.amount),
+        description: form.description.trim(),
+      },
     });
+
+    setForm({
+      date: "",
+      amount: "",
+      type: "income",
+      description: "",
+    });
+
+    onCancel?.();
   };
 
   return (
