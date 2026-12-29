@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useReducer } from "react";
+import { useEffect, useReducer } from "react";
+import { TransactionContext } from "./transactionContextInstance";
 
 const STORAGE_KEY = "expenseTrackerData";
-
-const TransactionContext = createContext(null);
 
 const initialState = {
   transactions: [],
@@ -58,8 +57,8 @@ export function TransactionProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.transactions));
-    } catch {
-      // خطای ذخیره در localStorage نادیده گرفته می‌شود
+    } catch (error) {
+      console.error("Failed to save transactions to localStorage:", error);
     }
   }, [state.transactions]);
 
@@ -68,12 +67,4 @@ export function TransactionProvider({ children }) {
       {children}
     </TransactionContext.Provider>
   );
-}
-
-export function useTransactions() {
-  const context = useContext(TransactionContext);
-  if (!context) {
-    throw new Error("useTransactions must be used inside a TransactionProvider");
-  }
-  return context;
 }

@@ -1,4 +1,4 @@
-import { useTransactions } from "../../context/TransactionContext";
+import { useTransactions } from "../../context/useTransactions";
 import deleteIcon from "../../assets/icons/delete.svg";
 import infoIcon from "../../assets/icons/info.svg";
 import styles from "./TransactionTable.module.css";
