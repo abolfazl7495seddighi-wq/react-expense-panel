@@ -1,14 +1,113 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .card {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 24px;
   min-height: 120px;
-  padding: 36px 24px;
+  padding: 28px 24px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-card, #fbfbfc);
+  border: 1px solid var(--color-border, #e1e3e7);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-muted, #8a8f9c);
+}
+
+.select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border, #e1e3e7);
+  background: #fff;
+  color: var(--color-text, #1f2430);
+}
+
+.emptyText {
+  color: var(--color-muted, #8a8f9c);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border, #e1e3e7);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--color-muted, #8a8f9c);
+}
+
+.statValue {
   font-size: 18px;
   font-weight: 600;
-  line-height: 31px;
+}
+
+.income {
+  color: var(--color-income, #1fa971);
+}
+
+.expense {
+  color: var(--color-expense, #f04747);
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border, #e1e3e7);
+}
+
+.chartTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chartWrapper {
+  width: 100%;
+  min-height: 290px;
+  overflow: hidden;
 }
